@@ -1,4 +1,4 @@
-from locators import MainPageLocators, RegistrationPageLocators
+from locators import MainPageLocators, RegistrationPageLocators, LoginPageLocators
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions
@@ -14,7 +14,7 @@ def test_registration_of_an_exiting_user(driver, registered_user_simple):
 
     # Явное ожидание открытия окна "Войти"
     WebDriverWait(driver, 5).until(expected_conditions.visibility_of_element_located(
-        (By.CSS_SELECTOR, "form.popUp_shell__LuyqR")))
+        (LoginPageLocators.LOGIN_POPUP)))
 
     # Найти кнопку "Нет аккаунта" и нажать её
     driver.find_element(*RegistrationPageLocators.NO_ACCOUNT_BUTTON).click()
@@ -31,12 +31,12 @@ def test_registration_of_an_exiting_user(driver, registered_user_simple):
     driver.find_element(*RegistrationPageLocators.CREATE_ACCOUNT_BUTTON).click() 
 
     WebDriverWait(driver, 5).until(
-        expected_conditions.presence_of_element_located((By.CSS_SELECTOR, "div.input_inputError__fLUP9")))
+        expected_conditions.presence_of_element_located((RegistrationPageLocators.ERROR_MESSAGE)))
 
     # Проверяем наличие красной подсветки для всех полей
-    error_containers = driver.find_elements(By.CSS_SELECTOR, "div.popUp_inputColumn__RgD8n div.input_inputError__fLUP9")
+    error_containers = driver.find_elements(*RegistrationPageLocators.ERROR_CONTAINERS)
     assert len(error_containers) == 3
 
     # Проверяем сообщение об ошибке под полем email
-    email_error_message = driver.find_element(By.XPATH, "//input[@name='email']/ancestor::div[contains(@class, 'popUp_inputColumn__RgD8n')]//span[contains(@class, 'input_span__yWPqB')]")
+    email_error_message = driver.find_element(*RegistrationPageLocators.EMAIL_ERROR_MESSAGE)
     assert email_error_message.text == "Ошибка"

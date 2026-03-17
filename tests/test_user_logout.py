@@ -9,7 +9,7 @@ def test_users_logout(driver, login_user_simple):
 
     # Явное ожидание загрузки страницы
     WebDriverWait(driver, 10).until(expected_conditions.visibility_of_element_located(
-        (By.XPATH, "//button[contains(text(), 'Выйти')]")))
+        (MainPageLocators.LOGOUT_BUTTON)))
     
     driver.find_element(*MainPageLocators.LOGOUT_BUTTON).click()
 

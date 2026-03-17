@@ -35,12 +35,12 @@ def registered_user_simple(driver, test_email):
     driver.find_element(*MainPageLocators.LOGIN_REGISTRATION_BUTTON).click()
 
     WebDriverWait(driver, 5).until(expected_conditions.visibility_of_element_located(
-        (By.CSS_SELECTOR, "form.popUp_shell__LuyqR")))
+        (LoginPageLocators.LOGIN_POPUP)))
 
     driver.find_element(*RegistrationPageLocators.NO_ACCOUNT_BUTTON).click()
 
     WebDriverWait(driver, 5).until(expected_conditions.visibility_of_element_located(
-        (By.CSS_SELECTOR, "div.popUp_inputColumn__RgD8n")))
+        (RegistrationPageLocators.REGISTRATION_POPUP)))
     
     driver.find_element(*RegistrationPageLocators.EMAIL_INPUT).send_keys(test_email)
     driver.find_element(*RegistrationPageLocators.PASSWORD_INPUT).send_keys(password)

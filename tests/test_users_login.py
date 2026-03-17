@@ -24,14 +24,14 @@ def test_users_login(driver, registered_user_simple):
 
     # Явное ожидание загрузки страницы
     WebDriverWait(driver, 5).until(expected_conditions.visibility_of_element_located(
-        (By.CSS_SELECTOR, "svg.header_logo__yAp5Y")))
+        (MainPageLocators.LOGO)))
 
     # Поиск элемента автар пользователя
-    avatar = WebDriverWait(driver, 5).until(expected_conditions.visibility_of_element_located(
-        (By.CSS_SELECTOR, "button.circleSmall")))
+    user_avatar_elements = WebDriverWait(driver, 5).until(expected_conditions.visibility_of_element_located(
+        (MainPageLocators.USER_AVATAR)))
     
     # Поиск элемента имя юзера
-    username = WebDriverWait(driver, 5).until(expected_conditions.visibility_of_element_located(
-        (By.CSS_SELECTOR, "h3.profileText.name")))
+    user_name_elements = WebDriverWait(driver, 5).until(expected_conditions.visibility_of_element_located(
+        (MainPageLocators.USER_NAME)))
     
-    assert avatar is not None and username.text == 'User.'
+    assert user_avatar_elements is not None and user_name_elements.text == 'User.'

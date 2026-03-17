@@ -1,5 +1,5 @@
 
-from locators import MainPageLocators, RegistrationPageLocators
+from locators import MainPageLocators, RegistrationPageLocators, LoginPageLocators
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions
@@ -16,14 +16,14 @@ def test_registration_user(test_email, driver):
 
     # Явное ожидание открытия окна "Войти"
     WebDriverWait(driver, 5).until(expected_conditions.visibility_of_element_located(
-        (By.CSS_SELECTOR, "form.popUp_shell__LuyqR")))
+        (LoginPageLocators.LOGIN_POPUP)))
 
     # Найти кнопку "Нет аккаунта" и нажать её
     driver.find_element(*RegistrationPageLocators.NO_ACCOUNT_BUTTON).click()
 
     # Явное ожидание открытия окна "Зарегестрироваться"
     WebDriverWait(driver, 5).until(expected_conditions.visibility_of_element_located(
-        (By.CSS_SELECTOR, "div.popUp_inputColumn__RgD8n")))
+        (RegistrationPageLocators.REGISTRATION_POPUP)))
 
     # Заполняю поля авторизации
     driver.find_element(*RegistrationPageLocators.EMAIL_INPUT).send_keys(test_email)
@@ -35,7 +35,7 @@ def test_registration_user(test_email, driver):
 
     # Явное ожидание загрузки страницы
     WebDriverWait(driver, 5).until(expected_conditions.visibility_of_element_located(
-        (By.CSS_SELECTOR, "svg.header_logo__yAp5Y")))
+        (MainPageLocators.LOGO)))
 
     # Поиск элемента автар пользователя
     user_avatar_elements = WebDriverWait(driver, 5).until(expected_conditions.visibility_of_element_located(

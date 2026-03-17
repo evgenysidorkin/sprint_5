@@ -14,7 +14,7 @@ def test_creating_an_ad_by_an_authorized_user(driver, login_user_simple):
     
     # Явное ожидание элементов страницы размещения объявления
     WebDriverWait(driver, 10).until(expected_conditions.visibility_of_element_located(
-        (By.CLASS_NAME, "createListing_title__IFtFs")))
+        (MainPageLocators.CREATE_LISTING_TITLE)))
     
     driver.find_element(*MainPageLocators.NAME).send_keys("Тестовое название")
 
@@ -104,14 +104,14 @@ def test_creating_an_ad_by_an_authorized_user(driver, login_user_simple):
     driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", my_listings_title)
 
     # Проверяем, что в блоке есть карточки объявлений
-    cards = driver.find_elements(By.CSS_SELECTOR, "div.card")
+    cards = driver.find_elements(*MainPageLocators.CARD)
     assert len(cards) > 0
 
-    # Проверяем, что в карточке указан правильный город (Санкт-Петербург)
-    city_element = driver.find_elements(By.XPATH, "//div[contains(@class, 'card')]//h3[contains(text(), 'Санкт-Петербург')]")
+    # Проверяем, что в карточке указан правильный город
+    city_element = driver.find_elements(*MainPageLocators.CARD_CITY)
     assert len(city_element) > 0
 
-    price_element = driver.find_elements(By.XPATH, "//div[contains(@class, 'card')]//h2")
+    price_element = driver.find_elements(*MainPageLocators.CARD_PRICE)
     assert len(price_element) > 0
     
 
